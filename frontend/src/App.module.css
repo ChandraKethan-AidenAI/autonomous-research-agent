@@ -1,0 +1,134 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 60px;
+}
+
+/* Header */
+.header {
+  width: 100%;
+  max-width: 760px;
+  padding: 40px 0 32px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.logoIcon {
+  font-size: 22px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.tagline {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Main content */
+.main {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Status row */
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.runId {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pollHint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* Error box */
+.errorBox {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  color: #fca5a5;
+  font-size: 14px;
+}
+
+/* Pipeline progress */
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  position: relative;
+}
+
+/* Vertical connector line */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 22px;
+  width: 1px;
+  height: calc(100% - 6px);
+  background: var(--border);
+}
+
+.stepDot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.done .stepDot    { background: var(--green); }
+.active .stepDot  { background: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,0.25); animation: pulseDot 1s ease-in-out infinite; }
+.pending .stepDot { background: var(--border); }
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+  50%       { box-shadow: 0 0 0 6px rgba(99,102,241,0.1); }
+}
+
+.stepLabel {
+  font-size: 13px;
+}
+
+.done .stepLabel    { color: var(--text-muted); }
+.active .stepLabel  { color: var(--text); font-weight: 500; }
+.pending .stepLabel { color: var(--text-muted); opacity: 0.45; }
